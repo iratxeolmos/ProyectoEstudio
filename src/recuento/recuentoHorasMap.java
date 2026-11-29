@@ -15,7 +15,7 @@ public class recuentoHorasMap {
 	}	
 	
 	public void nuevosDatos(Scanner sc) {
-		System.out.println("\n¿Qué número de la semana quieres registrar?;");
+		System.out.println("\n¿Qué número de la semana quieres registrar(poner tus horas de estudio)?;");
 		int numeroSemana = sc.nextInt();
 		
 		System.out.println("Introduce las horas estudiadas en la Semana " + numeroSemana + ":");
