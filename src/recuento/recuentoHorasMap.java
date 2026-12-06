@@ -47,6 +47,18 @@ public class recuentoHorasMap {
 		}
 	}
 	
+	public void mostrarHistorias() {
+		System.out.println("\n HISTORIAL DE ESTUDIO");
+		if(historialHoras.isEmpty()) {
+			System.out.println("No hay registros todavía");
+		}else {
+			for (Map.Entry<Integer, Integer> entry : historialHoras.entrySet()) {
+				System.out.println("Semana" + entry.getKey() + ":" + entry.getValue() + "horas");
+				
+			}
+			}	
+	}
+	
 	public static void main(String[] args) {
 		Scanner sc=new Scanner(System.in);
 		recuentoHorasMap miEstudio = new recuentoHorasMap();
