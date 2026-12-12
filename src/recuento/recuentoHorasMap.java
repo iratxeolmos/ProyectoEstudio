@@ -23,7 +23,7 @@ public class recuentoHorasMap {
 		
 		Integer horasAntiguas = historialHoras.put(numeroSemana, nuevasHoras);
 		
-		if(historialHoras != null) {
+		if(horasAntiguas != null) {
 			
 			horasTotales -= horasAntiguas;
 			System.out.println("Se han actualizado las horas de la Semana " + numeroSemana);
@@ -68,7 +68,8 @@ public class recuentoHorasMap {
 			System.out.println("\n--- MENÚ RECUENTO DE HORAS ---");
 			System.out.println("1. Registrar / Actualizar horas");
 			System.out.println("2. Buscar semana");
-			System.out.println("3. Salir");
+			System.out.println("3. Ver historial");
+			System.out.println("4. Salir");
 			System.out.print("Elige una opción: ");
 			opcion = sc.nextInt();
 			
@@ -80,12 +81,15 @@ public class recuentoHorasMap {
 					miEstudio.buscarSemana(sc);
 					break;
 				case 3:
+					System.out.println();
+					break;
+				case 4:
 					System.out.println("Saliendo del programa...");
 					break;
 				default:
 					System.out.println("Opción no válida.");
 			}
-		} while (opcion != 3);
+		} while (opcion != 4);
 
 		
 		sc.close();
