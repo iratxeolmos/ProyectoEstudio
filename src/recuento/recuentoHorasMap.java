@@ -59,6 +59,20 @@ public class recuentoHorasMap {
 			}	
 	}
 	
+	public void eliminarSemana(Scanner sc) {
+		System.out.println("\n¿Qué número de semana quieres eliminar?");
+		int semana = sc.nextInt();
+		Integer horas = historialHoras.remove(semana);
+		
+		if(horas!=null) {
+			horasTotales -= horas;
+			System.out.println("Semana"+semana+" eliminada.");
+		}else{
+			System.out.println("No hay registrode la semana "+semana);
+		}
+		
+	}
+	
 	public static void main(String[] args) {
 		Scanner sc=new Scanner(System.in);
 		recuentoHorasMap miEstudio = new recuentoHorasMap();
@@ -69,7 +83,8 @@ public class recuentoHorasMap {
 			System.out.println("1. Registrar / Actualizar horas");
 			System.out.println("2. Buscar semana");
 			System.out.println("3. Ver historial");
-			System.out.println("4. Salir");
+			System.out.println("4. Eliminar semana");
+			System.out.println("5. Salir");
 			System.out.print("Elige una opción: ");
 			opcion = sc.nextInt();
 			
@@ -84,12 +99,15 @@ public class recuentoHorasMap {
 					System.out.println();
 					break;
 				case 4:
-					System.out.println("Saliendo del programa...");
+					miEstudio.eliminarSemana(sc);
+					break;
+				case 5:
+					System.out.println("Saliendo del programa.");
 					break;
 				default:
 					System.out.println("Opción no válida.");
 			}
-		} while (opcion != 4);
+		} while (opcion != 5);
 
 		
 		sc.close();
