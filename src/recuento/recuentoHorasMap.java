@@ -80,7 +80,7 @@ public class recuentoHorasMap {
 			return;
 		}
 		Map.Entry<Integer,Integer> max = Collections.max(historialHoras.entrySet(),Map.Entry.comparingByValue());
-		System.out.println("Semana con más horas estudiadas: " + max.getKey()+ " (" + max.getValue() + " horas). !Cuántas horas! !Sigue así!");
+		System.out.println("Semana con más horas estudiadas: " + max.getKey()+ " (" + max.getValue() + " horas). \n !Cuántas horas! !Sigue así!");
 	}
 
 	
