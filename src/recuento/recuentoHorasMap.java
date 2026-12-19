@@ -1,6 +1,7 @@
 package recuento;
 
 import java.util.HashMap;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -73,6 +74,16 @@ public class recuentoHorasMap {
 		
 	}
 	
+	public void semanaMasEstudiada() {
+		if (historialHoras.isEmpty()) {
+			System.out.println("No hay registros todavía");
+			return;
+		}
+		Map.Entry<Integer,Integer> max = Collections.max(historialHoras.entrySet(),Map.Entry.comparingByValue());
+		System.out.println("Semana con más horas estudiadas: " + max.getKey()+ " (" + max.getValue() + " horas).");
+	}
+
+	
 	public static void main(String[] args) {
 		Scanner sc=new Scanner(System.in);
 		recuentoHorasMap miEstudio = new recuentoHorasMap();
@@ -85,6 +96,7 @@ public class recuentoHorasMap {
 			System.out.println("3. Ver historial");
 			System.out.println("4. Eliminar semana");
 			System.out.println("5. Salir");
+			System.out.println("6. Semana con más horas estudiadas");
 			System.out.print("Elige una opción: ");
 			opcion = sc.nextInt();
 			
@@ -103,6 +115,9 @@ public class recuentoHorasMap {
 					break;
 				case 5:
 					System.out.println("Saliendo del programa.");
+					break;
+				case 6:
+					miEstudio.semanaMasEstudiada();
 					break;
 				default:
 					System.out.println("Opción no válida.");
